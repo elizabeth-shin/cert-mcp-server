@@ -4,21 +4,33 @@
     "name": "Claude Certified Associate Foundations",
     "level": "Foundations",
     "cost": "$99",
-    "domains": []
+    "questions": null,
+    "time_limit_minutes": 120,
+    "passing_score": 720,
+    "url": null,
+    "description": "Foundations-level certification for associates new to Claude."
   },
   {
     "id": "CCDV-F",
     "name": "Claude Certified Developer Foundations",
     "level": "Foundations",
     "cost": "$125",
-    "domains": []
+    "questions": null,
+    "time_limit_minutes": 120,
+    "passing_score": 720,
+    "url": null,
+    "description": "Foundations-level certification for developers building with Claude."
   },
   {
     "id": "CCAR-F",
     "name": "Claude Certified Architect Foundations",
     "level": "Foundations",
     "cost": "$125",
-    "domains": []
+    "questions": null,
+    "time_limit_minutes": 120,
+    "passing_score": 720,
+    "url": null,
+    "description": "Foundations-level certification for architects designing Claude systems."
   },
   {
     "id": "CCAR-P",
@@ -26,6 +38,9 @@
     "level": "Professional",
     "cost": "$175",
     "questions": 63,
-    "domains": []
+    "time_limit_minutes": 120,
+    "passing_score": 720,
+    "url": null,
+    "description": "Professional-level certification for architects who design production Claude systems."
   }
 ]
