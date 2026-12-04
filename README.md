@@ -1,3 +1,4 @@
+````markdown
 # cert-mcp-server
 
 An MCP (Model Context Protocol) server that lets Claude Desktop look up Claude certification details by ID.
@@ -6,7 +7,7 @@ An MCP (Model Context Protocol) server that lets Claude Desktop look up Claude c
 
 ## What it does
 
-This server exposes a single tool — `get_certification` — that Claude can call during a conversation. When you ask Claude about a certification (e.g. "What does CCAR-P cover?"), Claude calls this tool, which reads `certifications.json` and returns the matching record.
+This server exposes a single tool, `get_certification`, that Claude can call during a conversation. When you ask Claude about a certification (e.g. "What does CCAR-P cover?"), Claude calls this tool, which reads `certifications.json` and returns the matching record.
 
 Currently tracked certifications:
 
@@ -29,7 +30,95 @@ get_certification(cert_id: str) -> dict
 
 The server reads `certifications.json` on every call, so you can update that file without restarting anything.
 
-**Communication model:** Claude Desktop launches `server.py` as a subprocess and exchanges JSON-RPC messages with it over stdin/stdout. The MCP SDK handles all of that plumbing — `server.py` just defines the tool as a plain Python function.
+**Communication model:** Claude Desktop launches `server.py` as a subprocess and exchanges JSON-RPC messages with it over stdin/stdout. The MCP SDK handles that plumbing. `server.py` just defines the tool as a plain Python function.
+
+## API reference: `get_certification`
+
+**Purpose:** Returns details for one Claude certification, or for all of them. Claude calls this tool when you ask about a certification.
+
+**Signature**
+
+```python
+get_certification(cert_id: str) -> dict
+```
+
+**Parameters**
+
+| Name | Type | Required | Example | Description |
+|------|------|----------|---------|-------------|
+| `cert_id` | string | Yes | `"CCAR-P"` | A certification ID from the table above, or `"all"` |
+
+**Example request** (what Claude sends when you ask "Tell me about the CCAR-P certification")
+
+```json
+{
+  "name": "get_certification",
+  "arguments": { "cert_id": "CCAR-P" }
+}
+```
+
+**Example response**
+
+```json
+{
+  "id": "CCAR-P",
+  "name": "Claude Certified Architect Professional",
+  "level": "Professional",
+  "cost": "$175",
+  "questions": 63,
+  "time_limit_minutes": 120,
+  "passing_score": 720,
+  "url": null,
+  "description": "Professional-level certification for architects who design production Claude systems."
+}
+```
+
+**Fields**
+
+| Field | Meaning |
+|-------|---------|
+| `id` | Certification ID used for lookups |
+| `name` | Full certification name |
+| `level` | Foundations or Professional |
+| `cost` | Exam cost in USD, before any partner discount |
+| `questions` | Number of exam questions, or `null` if not published |
+| `time_limit_minutes` | Exam time limit |
+| `passing_score` | Minimum passing score |
+| `url` | Official certification page, or `null` if not listed |
+| `description` | One-sentence summary of who the certification is for |
+
+**Passing `"all"`** returns a wrapper object with one record per certification:
+
+```json
+{
+  "certifications": [
+    {
+      "id": "CCAO-F",
+      "name": "Claude Certified Associate Foundations",
+      "level": "Foundations",
+      "cost": "$99",
+      "questions": null,
+      "time_limit_minutes": 120,
+      "passing_score": 720,
+      "url": null,
+      "description": "Foundations-level certification for associates new to Claude."
+    }
+  ]
+}
+```
+
+The list is shortened here. The real response includes all four certifications.
+
+**Errors**
+
+- **Unknown ID:** the tool returns an error message and the list of valid IDs, instead of failing. For example:
+
+```json
+{
+  "error": "Certification 'XYZ' not found.",
+  "valid_ids": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"]
+}
+```
 
 ## Installation
 
@@ -86,7 +175,7 @@ The server reads `certifications.json` on every call, so you can update that fil
 
 ## Adding or updating certifications
 
-Edit `certifications.json` directly — no code changes needed. Each entry follows this shape:
+Edit `certifications.json` directly. No code changes needed. Each entry follows this shape:
 
 ```json
 {
@@ -94,11 +183,15 @@ Edit `certifications.json` directly — no code changes needed. Each entry follo
   "name": "Full Certification Name",
   "level": "Foundations | Professional",
   "cost": "$XX",
-  "domains": []
+  "questions": null,
+  "time_limit_minutes": 120,
+  "passing_score": 720,
+  "url": null,
+  "description": "One sentence on who this certification is for."
 }
 ```
 
-The server picks up changes on the next tool call without a restart.
+`questions` and `url` can be `null` when they aren't published. The server picks up changes on the next tool call without a restart.
 
 ## Project structure
 
@@ -109,3 +202,4 @@ cert-mcp-server/
 ├── requirements.txt     # Python dependencies
 └── README.md
 ```
+````
