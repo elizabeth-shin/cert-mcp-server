@@ -8,7 +8,8 @@
     "time_limit_minutes": 120,
     "passing_score": 720,
     "url": null,
-    "description": "Foundations-level certification for associates new to Claude."
+    "description": "Foundations-level certification for associates new to Claude.",
+    "access": "Partner Network only"
   },
   {
     "id": "CCDV-F",
@@ -19,7 +20,8 @@
     "time_limit_minutes": 120,
     "passing_score": 720,
     "url": null,
-    "description": "Foundations-level certification for developers building with Claude."
+    "description": "Foundations-level certification for developers building with Claude.",
+    "access": "Partner Network only"
   },
   {
     "id": "CCAR-F",
@@ -30,17 +32,19 @@
     "time_limit_minutes": 120,
     "passing_score": 720,
     "url": null,
-    "description": "Foundations-level certification for architects designing Claude systems."
+    "description": "Foundations-level certification for architects designing Claude systems.",
+    "access": "Partner Network only"
   },
   {
     "id": "CCAR-P",
     "name": "Claude Certified Architect Professional",
     "level": "Professional",
     "cost": "$175",
-    "questions": 63,
+    "questions": null,
     "time_limit_minutes": 120,
     "passing_score": 720,
     "url": null,
-    "description": "Professional-level certification for architects who design production Claude systems."
+    "description": "Professional-level certification for architects who design production Claude systems.",
+    "access": "Partner Network only"
   }
 ]
