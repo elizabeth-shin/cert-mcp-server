@@ -1,4 +1,3 @@
-````markdown
 # cert-mcp-server
 
 An MCP (Model Context Protocol) server that lets Claude Desktop look up Claude certification details by ID.
@@ -68,7 +67,7 @@ get_certification(cert_id: str) -> dict
   "questions": null,
   "time_limit_minutes": 120,
   "passing_score": 720,
-  "url": null,
+  "url": "https://www.pearsonvue.com/anthropic",
   "description": "Professional-level certification for architects who design production Claude systems.",
   "access": "Partner Network only"
 }
@@ -211,4 +210,3 @@ cert-mcp-server/
 ├── requirements.txt     # Python dependencies
 └── README.md
 ```
-````
